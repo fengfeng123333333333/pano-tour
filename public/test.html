@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<title>标记点测试</title>
+</head>
+<body>
+<div id="viewer" style="width:100vw;height:100vh;"></div>
+<script type="module">
+  import { Viewer } from '/node_modules/@photo-sphere-viewer/core/index.module.js'
+  import { MarkersPlugin } from '/node_modules/@photo-sphere-viewer/markers-plugin/index.module.js'
+
+  const svg = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="42" viewBox="0 0 32 42">
+    <circle cx="16" cy="14" r="12" fill="#e74c3c" stroke="#fff" stroke-width="3"/>
+    <polygon points="16,42 8,28 24,28" fill="#e74c3c"/>
+  </svg>`)
+
+  const viewer = new Viewer({
+    container: document.getElementById('viewer'),
+    panorama: 'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/2294472375_24a3b8ef46_o.jpg',
+    navbar: ['zoom', 'fullscreen', 'markers'],
+    plugins: [
+      [MarkersPlugin, {
+        markers: [
+          { id: 'm1', position: { yaw: 0.2, pitch: 0.1 }, image: svg, size: { width: 32, height: 42 }, anchor: 'bottom center' },
+          { id: 'm2', position: { yaw: 2.0, pitch: 0.1 }, image: svg, size: { width: 32, height: 42 }, anchor: 'bottom center' },
+          { id: 'm3', position: { yaw: 4.0, pitch: 0.1 }, image: svg, size: { width: 32, height: 42 }, anchor: 'bottom center' },
+        ]
+      }]
+    ]
+  })
+
+  viewer.addEventListener('select-marker', (e) => {
+    console.log('点击标记:', e.marker.id)
+    alert('点击了标记: ' + e.marker.id)
+  })
+
+  console.log('初始化完成, navbar buttons:', document.querySelectorAll('.psv-button').length)
+</script>
+</body>
+</html>
